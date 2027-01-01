@@ -57,8 +57,9 @@ scan-ci:
 ## scan-deps: Scan code and dependencies for known vulnerabilities
 # https://appsec.guide/docs/static-analysis/semgrep/
 # https://go.googlesource.com/vuln
+GOVULNCHECK_VERSION ?= v1.8.0
 scan-deps:
-	govulncheck -mode source -scan package ./...
+	go run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) -format sarif .
 
 ## scan-secrets: Scan project code for accidentally leaked secrets
 # https://gitleaks.io

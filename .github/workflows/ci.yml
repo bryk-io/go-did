@@ -64,9 +64,7 @@ jobs:
       # https://github.com/golang/vuln
       - name: Scan dependencies
         if: ${{ !contains(env.commit_msg, '[skip scan-deps]') }}
-        run: |
-          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
-          govulncheck -format sarif .
+        run: make scan-deps
 
       # Scan for leaked secrets
       # Can be excluded if the commit message contains: [skip scan-secrets]
